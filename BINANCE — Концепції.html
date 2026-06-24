@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///Users/valgonskiy/Downloads/binance-concepts.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BINANCE — Концепції</title>
+<link href="./BINANCE — Концепції_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #080808;
+    --yellow:  #F5C842;
+    --white:   #FFFFFF;
+    --grey:    #9A9A9A;
+    --dimgrey: #1A1A1A;
+    --panel:   #111111;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV DOTS ─── */
+  .nav {
+    position: fixed;
+    right: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--grey);
+    opacity: 0.3;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-dot.active {
+    background: var(--yellow);
+    opacity: 1;
+    transform: scale(1.5);
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    min-height: 100vh;
+    padding: 120px 10vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .section-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--yellow);
+    opacity: 0.7;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-number::after {
+    content: '';
+    flex: 0 0 40px;
+    height: 1px;
+    background: var(--yellow);
+    opacity: 0.4;
+  }
+
+  .section-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(36px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    max-width: 900px;
+  }
+
+  .section-tagline {
+    font-size: clamp(13px, 1.4vw, 16px);
+    color: var(--grey);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 64px;
+    letter-spacing: 0.02em;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    max-width: 1100px;
+  }
+
+  .content-block {
+    background: var(--dimgrey);
+    padding: 48px 44px;
+  }
+
+  .content-block:first-child { border-radius: 20px 0 0 0; }
+  .content-block:nth-child(2) { border-radius: 0 20px 0 0; }
+  .content-block:nth-last-child(2) { border-radius: 0 0 0 20px; }
+  .content-block:last-child { border-radius: 0 0 20px 0; }
+  .content-block.solo { border-radius: 0 0 20px 20px; grid-column: 1 / -1; }
+
+  .block-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    opacity: 0.6;
+    margin-bottom: 20px;
+  }
+
+  .block-text {
+    font-size: clamp(13px, 1.2vw, 15px);
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+
+  .block-text strong {
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  /* ─── SCENARIO STEPS ─── */
+  .scenario {
+    background: var(--dimgrey);
+    border-radius: 20px 20px 0 0;
+    padding: 48px 44px;
+    max-width: 1100px;
+    margin-bottom: 2px;
+  }
+
+  .scenario-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    opacity: 0.6;
+    margin-bottom: 32px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .step:last-child { border-bottom: none; }
+  .step.visible { opacity: 1; transform: translateX(0); }
+
+  .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--yellow);
+    margin-top: 8px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .step-text {
+    font-size: clamp(14px, 1.3vw, 16px);
+    line-height: 1.6;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+  }
+
+  /* ─── INSIGHT PANEL ─── */
+  .insight-panel {
+    background: var(--panel);
+    border-radius: 0 0 20px 20px;
+    max-width: 1100px;
+    padding: 44px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .insight-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 120% at 50% 120%, rgba(245,200,66,0.05) 0%, transparent 70%);
+  }
+
+  .insight-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+
+  .insight-col {}
+
+  .insight-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey);
+    opacity: 0.5;
+    margin-bottom: 18px;
+  }
+
+  .insight-quote {
+    font-size: clamp(15px, 1.5vw, 19px);
+    line-height: 1.65;
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+  }
+
+  .insight-quote em {
+    color: var(--yellow);
+    font-style: italic;
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .why-list li {
+    font-size: clamp(12px, 1.1vw, 14px);
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    gap: 12px;
+    line-height: 1.5;
+  }
+
+  .why-list li::before {
+    content: '—';
+    color: var(--yellow);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  /* ─── FINAL ─── */
+  .finale {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 10vw;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .finale::before {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,200,66,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .finale-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 60px;
+    max-width: 800px;
+  }
+
+  .contrast-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 860px;
+    gap: 2px;
+    margin-bottom: 72px;
+  }
+
+  .ct-head {
+    padding: 20px 32px;
+    background: var(--dimgrey);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    opacity: 0.7;
+  }
+
+  .ct-head:first-child { border-radius: 16px 0 0 0; }
+  .ct-head:last-child { border-radius: 0 16px 0 0; }
+
+  .ct-cell {
+    padding: 22px 32px;
+    background: var(--dimgrey);
+    font-size: clamp(13px, 1.2vw, 15px);
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ct-cell::before { content: '—'; color: var(--grey); opacity: 0.4; }
+  .ct-cell.right { color: rgba(255,255,255,0.85); }
+  .ct-cell.right::before { color: var(--yellow); opacity: 1; }
+
+  .ct-cell:nth-last-child(2) { border-radius: 0 0 0 16px; }
+  .ct-cell:last-child { border-radius: 0 0 16px 0; }
+
+  .finale-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(18px, 2.5vw, 30px);
+    font-weight: 400;
+    color: var(--yellow);
+    line-height: 1.4;
+    max-width: 600px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* delay helpers */
+  .d1 { transition-delay: 0.05s; }
+  .d2 { transition-delay: 0.12s; }
+  .d3 { transition-delay: 0.20s; }
+  .d4 { transition-delay: 0.28s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .insight-inner { grid-template-columns: 1fr; gap: 32px; }
+    .contrast-table { grid-template-columns: 1fr; }
+    .ct-head:last-child { border-radius: 0; }
+    .ct-head:first-child { border-radius: 16px 16px 0 0; }
+    .ct-cell:nth-last-child(2) { border-radius: 0; }
+    .ct-cell:last-child { border-radius: 0 0 16px 16px; }
+    .nav { display: none; }
+    .section, .finale { padding-left: 6vw; padding-right: 6vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .step { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav" id="nav">
+  <div class="nav-dot" data-target="s1"></div>
+  <div class="nav-dot" data-target="s2"></div>
+  <div class="nav-dot" data-target="s3"></div>
+  <div class="nav-dot" data-target="s4"></div>
+  <div class="nav-dot active" data-target="finale"></div>
+</nav>
+
+
+<!-- ─── КОНЦЕПЦІЯ 01 ─── -->
+<section class="section" id="s1">
+  <p class="section-number reveal visible">01</p>
+  <h2 class="section-headline reveal d1 visible">ПАРАЛЕЛЬНІ<br>ЖИТТЯ</h2>
+  <p class="section-tagline reveal d2 visible">Майбутнє не змінюється за один день. Воно накопичується щодня.</p>
+
+  <div class="scenario reveal d3 visible">
+    <p class="scenario-label">Сценарій</p>
+    <div class="steps">
+      <div class="step visible"><div class="step-dot"></div><div class="step-text"><strong>Один герой. Два екрани. Два можливих життя.</strong><br>В одному — він відкладає. В іншому — діє.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Різниця майже непомітна: один прочитав книгу. Інший відклав.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Один відкрив рахунок. Один почав інвестувати. Один почав раніше.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text"><strong>Роки минають.</strong> Перед нами — дві різні людини. Різна свобода. Різна якість життя.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Bitcoin стає лише одним із рішень, що запускають цей ефект накопичення.</div></div>
+    </div>
+  </div>
+
+  <div class="insight-panel reveal d4 visible">
+    <div class="insight-inner">
+      <div class="insight-col">
+        <p class="insight-label">Людський інсайт</p>
+        <p class="insight-quote"><em>Люди рідко шкодують про дії.<br>Люди шкодують про роки очікування.</em><br><br>Практично кожна доросла людина може згадати момент, коли варто було почати раніше.</p>
+      </div>
+      <div class="insight-col">
+        <p class="insight-label">Чому це спрацює</p>
+        <ul class="why-list">
+          <li>Глядач перестає аналізувати Bitcoin — починає аналізувати себе</li>
+          <li>Binance стає платформою першого кроку та довгострокового мислення</li>
+          <li>Довіра формується через особистий досвід глядача, а не через курсові цифри</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── КОНЦЕПЦІЯ 02 ─── -->
+<section class="section" id="s2">
+  <p class="section-number reveal visible">02</p>
+  <h2 class="section-headline reveal d1 visible">ЗНИКНЕННЯ</h2>
+  <p class="section-tagline reveal d2 visible">Інфляція працює саме так. Просто достатньо повільно, щоб ти цього не помічав.</p>
+
+  <div class="scenario reveal d3 visible">
+    <p class="scenario-label">Сценарій</p>
+    <div class="steps">
+      <div class="step visible"><div class="step-dot"></div><div class="step-text"><strong>Людина прокидається у власній квартирі.</strong> Все виглядає звично.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Раптом зникає стіл. Через декілька секунд — телевізор. Потім диван. Потім автомобіль.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Потім половина квартири. Світ буквально розчиняється навколо героя.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Паніка наростає. Наприкінці з'являється лише одна фраза:<br><strong>«Інфляція працює саме так. Просто повільніше.»</strong></div></div>
+    </div>
+  </div>
+
+  <div class="insight-panel reveal d4 visible">
+    <div class="insight-inner">
+      <div class="insight-col">
+        <p class="insight-label">Людський інсайт</p>
+        <p class="insight-quote"><em>Люди майже не помічають повільних втрат.</em><br><br>Мозок реагує на втрату значно сильніше, ніж на цифри в новинах. Саме тому більшість недооцінює інфляцію.</p>
+      </div>
+      <div class="insight-col">
+        <p class="insight-label">Чому це спрацює</p>
+        <ul class="why-list">
+          <li>Ми робимо невидиму проблему видимою — без пояснень</li>
+          <li>Глядачу нічого не потрібно розуміти — він відчуває все за секунди</li>
+          <li>Binance асоціюється із захистом майбутнього, а не із заробітком</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── КОНЦЕПЦІЯ 03 ─── -->
+<section class="section" id="s3">
+  <p class="section-number reveal visible">03</p>
+  <h2 class="section-headline reveal d1 visible">МАШИНА<br>ЧАСУ</h2>
+  <p class="section-tagline reveal d2 visible">Ти весь час думав, що часу багато.</p>
+
+  <div class="scenario reveal d3 visible">
+    <p class="scenario-label">Сценарій</p>
+    <div class="steps">
+      <div class="step visible"><div class="step-dot"></div><div class="step-text"><strong>Герой отримує повідомлення від себе через десять років.</strong> Глядач очікує курс Bitcoin. Прогноз. Секрет майбутнього.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Натомість майбутня версія героя говорить лише одну фразу:<br><strong>«Я весь час думав, що часу багато.»</strong></div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Далі ми бачимо десятки дрібних відкладених рішень. Вони накопичуються.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Перетворюються на місяці. Потім на роки. Потім на <strong>втрачені можливості.</strong></div></div>
+    </div>
+  </div>
+
+  <div class="insight-panel reveal d4 visible">
+    <div class="insight-inner">
+      <div class="insight-col">
+        <p class="insight-label">Людський інсайт</p>
+        <p class="insight-quote"><em>Час залишається найдефіцитнішим ресурсом у житті.</em><br><br>Ця емоція знайома людям будь-якого віку, доходу та країни. Вона універсальна.</p>
+      </div>
+      <div class="insight-col">
+        <p class="insight-label">Чому це спрацює</p>
+        <ul class="why-list">
+          <li>Типова криптореклама запускає FOMO — ця запускає самоаналіз</li>
+          <li>Самоаналіз залишається в пам'яті значно довше, ніж емоційний тригер</li>
+          <li>Binance асоціюється з відповідальністю та довгостроковим мисленням</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── КОНЦЕПЦІЯ 04 ─── -->
+<section class="section" id="s4">
+  <p class="section-number reveal visible">04</p>
+  <h2 class="section-headline reveal d1 visible">ЯКБИ ТИ<br>КУПИВ</h2>
+  <p class="section-tagline reveal d2 visible">Найдорожче рішення — те, яке ти навіть не помітив.</p>
+
+  <div class="scenario reveal d3 visible">
+    <p class="scenario-label">Сценарій</p>
+    <div class="steps">
+      <div class="step visible"><div class="step-dot"></div><div class="step-text"><strong>Герой проживає звичайний день.</strong> Кава. Таксі. Квиток. Покупки.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Після кожної витрати час завмирає. Поруч з'являється <strong>альтернативна версія цих грошей.</strong></div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">80 грн → більша сума в майбутньому. 220 грн → більша. 450 грн → ще більша.</div></div>
+      <div class="step visible"><div class="step-dot"></div><div class="step-text">Навколо героя починають накопичуватися невикористані можливості. Вони заповнюють простір. Стають <strong>фізично відчутними.</strong></div></div>
+    </div>
+  </div>
+
+  <div class="insight-panel reveal d4 visible">
+    <div class="insight-inner">
+      <div class="insight-col">
+        <p class="insight-label">Людський інсайт</p>
+        <p class="insight-quote"><em>Люди звикли рахувати витрати.<br>Люди майже ніколи не рахують альтернативну вартість рішень.</em><br><br>Саме тому більшість можливостей проходить непомічено.</p>
+      </div>
+      <div class="insight-col">
+        <p class="insight-label">Чому це спрацює</p>
+        <ul class="why-list">
+          <li>Глядач сам завершує розрахунок — сам доходить до висновку</li>
+          <li>Легко адаптується під будь-який ринок: TikTok, Reels, OOH, Digital</li>
+          <li>Може працювати роками без втрати актуальності</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ФІНАЛ ─── -->
+<section class="finale" id="finale">
+  <h2 class="finale-title reveal visible">
+    Чому ці концепції<br>змінюють рівень<br>комунікації.
+  </h2>
+
+  <div class="contrast-table reveal d1 visible">
+    <div class="ct-head">Типова криптореклама</div>
+    <div class="ct-head" style="color: var(--yellow); opacity: 1;">Ці концепції</div>
+    <div class="ct-cell">курс і прибуток</div><div class="ct-cell right">час і вибір</div>
+    <div class="ct-cell">графіки і технології</div><div class="ct-cell right">майбутнє і відповідальність</div>
+    <div class="ct-cell">FOMO</div><div class="ct-cell right">самоаналіз</div>
+    <div class="ct-cell">короткострокова увага</div><div class="ct-cell right">довгострокова цінність бренду</div>
+    <div class="ct-cell">продає актив</div><div class="ct-cell right">продає трансформацію людини</div>
+  </div>
+
+  <p class="finale-cta reveal d2 visible">
+    Ці концепції здатні викликати емоцію навіть у людини, яка ніколи не купувала Bitcoin.<br><br>А це і є рівень комунікації великих міжнародних брендів.
+  </p>
+</section>
+
+<script>
+  // ─── Intersection Observer for reveal ───
+  const revealEls = document.querySelectorAll('.reveal');
+  const stepEls = document.querySelectorAll('.step');
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => revealObs.observe(el));
+
+  const stepObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const steps = e.target.querySelectorAll('.step');
+        steps.forEach((s, i) => {
+          setTimeout(() => s.classList.add('visible'), i * 90);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.scenario').forEach(el => stepObs.observe(el));
+
+  // ─── Nav dots ───
+  const sections = ['s1','s2','s3','s4','finale'];
+  const dots = document.querySelectorAll('.nav-dot');
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      document.getElementById(sections[i]).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.4) {
+        const id = e.target.id;
+        const idx = sections.indexOf(id);
+        dots.forEach(d => d.classList.remove('active'));
+        if (idx >= 0) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) navObs.observe(el);
+  });
+</script>
+
+
+</body></html>
